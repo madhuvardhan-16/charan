@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in | Smart Travel Planner</title>
+  <link rel="stylesheet" href="/login.css">
+</head>
+<body>
+  <main class="login-page">
+    <section class="travel-panel" aria-label="Smart Travel Planner introduction">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">✈️</span>
+        <span>Smart Travel Planner</span>
+      </a>
+      <div class="travel-content">
+        <span class="eyebrow">Your next journey starts here</span>
+        <h1>Plan less. Explore more.</h1>
+        <p>Discover destinations, build itineraries, manage your budget, and keep every trip detail together.</p>
+      </div>
+      <p class="travel-note">One account for every adventure.</p>
+    </section>
+
+    <section class="form-panel">
+      <a class="back-link" href="/">← Back to website</a>
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+          <button id="login-tab" class="auth-tab active" type="button" role="tab" aria-selected="true">Log in</button>
+          <button id="register-tab" class="auth-tab" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <div class="auth-heading">
+          <span class="section-label" id="auth-label">Welcome back</span>
+          <h2 id="auth-title">Log in to your account</h2>
+          <p id="auth-subtitle">Demo sign-in: enter any email and password to continue.</p>
+        </div>
+
+        <form id="auth-form">
+          <label id="name-field" hidden>
+            <span>Full name</span>
+            <input type="text" name="name" autocomplete="name" maxlength="120" placeholder="Your name">
+          </label>
+          <label>
+            <span>Email address</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <span class="password-wrap">
+              <input type="password" name="password" autocomplete="current-password" maxlength="128" placeholder="Enter your password" required>
+              <button id="password-toggle" type="button" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <label id="remember-field" class="remember-field">
+            <input type="checkbox" name="remember">
+            <span>Remember me</span>
+          </label>
+          <button class="submit-button" id="submit-button" type="submit">Log in</button>
+          <p class="auth-status" id="auth-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>

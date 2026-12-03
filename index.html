@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Travel Planner | Plan Your Dream Trip</title>
+  <!-- ===================================================================
+       BEGINNER-FRIENDLY CSS STYLES
+       All styling is grouped logically:
+       1. CSS Variables (Color Palette & Spacing)
+       2. Reset & Typography
+       3. Layout & Navigation
+       4. Hero Section & Search
+       5. Cards (Destinations, Hotels, Restaurants)
+       6. Budget Calculator
+       7. Schedule & Itinerary Timeline
+       8. Modals, Toasts & Utilities
+       9. Responsive Media Queries
+       10. Print Styles for PDF Export
+       =================================================================== -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <nav class="top-page-nav" aria-label="Main page navigation">
+    <div class="top-nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+      <a href="/login">Log in</a>
+    </div>
+  </nav>
+
+  <!-- ===================================================================
+       SIDEBAR NAVIGATION
+       Allows quick jumping to different sections of the Travel Planner.
+       =================================================================== -->
+  <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation" aria-controls="main-navigation" aria-expanded="false">
+    <span aria-hidden="true">☰</span>
+  </button>
+  <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Close navigation" hidden></button>
+  <nav class="navbar" id="main-navigation">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo">
+        <div class="brand-icon">✈️</div>
+        <span>Smart Travel Planner</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="top-sidebar-link">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#destinations" class="active">Destinations</a></li>
+        <li><a href="#planner">Trip Planner</a></li>
+        <li><a href="#hotels">Hotels</a></li>
+        <li><a href="#restaurants">Restaurants</a></li>
+        <li><a href="#budget">Budget Planner</a></li>
+        <li><a href="#suggestions">Travel Tips</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="current-destination-pill" id="current-dest-badge">
+          <span>📍 Selected:</span>
+          <strong id="nav-selected-dest-name">Paris</strong>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================
+       HERO SECTION WITH DESTINATION SEARCH & CATEGORY CHIPS
+       =================================================================== -->
+  <header class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span>✨ 100% Free & Interactive Travel Planning Tool</span>
+      </div>
+      
+      <h1 class="hero-title">
+        Plan Your Next Adventure <br>
+        <span>Smarter, Faster & Stress-Free</span>
+      </h1>
+      
+      <p class="hero-subtitle">
+        Explore world-class destinations, create hour-by-hour schedules, find verified nearby hotels and restaurants, and master your travel budget in one place.
+      </p>
+
+      <!-- Search Box Card -->
+      <div class="search-box-card">
+        <div class="search-input-group">
+          <span>🔍</span>
+          <input 
+            type="text" 
+            id="destination-search-input" 
+            placeholder="Search city, country, or landmark (e.g., Tokyo, Rome, Bali)..." 
+            aria-label="Search destination"
+          >
+        </div>
+
+        <select id="category-filter-select" class="search-filter-select" aria-label="Filter category">
+          <option value="all">All Categories</option>
+          <option value="Heritage">Heritage & Culture</option>
+          <option value="Beach">Tropical Beach</option>
+          <option value="Modern">Modern & Urban</option>
+          <option value="Nature">Nature & Adventure</option>
+        </select>
+
+        <select id="budget-filter-select" class="search-filter-select" aria-label="Filter budget">
+          <option value="all">Any Daily Budget</option>
+          <option value="budget">Under $100 / day</option>
+          <option value="moderate">$100 - $200 / day</option>
+          <option value="luxury">$200+ / day</option>
+        </select>
+
+        <button class="btn-search" id="btn-trigger-search">
+          <span>Find Places</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- Quick Category Filter Chips -->
+      <div class="quick-categories">
+        <span class="category-chip active" data-cat="all">All Places</span>
+        <span class="category-chip" data-cat="Heritage">🏛️ Heritage</span>
+        <span class="category-chip" data-cat="Beach">🏖️ Beach & Islands</span>
+        <span class="category-chip" data-cat="Modern">🏙️ Modern Cities</span>
+        <span class="category-chip" data-cat="Nature">🏔️ Nature & Hiking</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       ABOUT US SECTION
+       =================================================================== -->
+  <section class="section-padding about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-content">
+        <span class="section-badge">About Us</span>
+        <h2 class="section-title">Travel planning made simple</h2>
+        <p>
+          Smart Travel Planner helps travelers discover destinations, build day-by-day itineraries,
+          compare stays and dining options, and keep every trip expense under control.
+        </p>
+        <p>
+          Our tools are free, easy to use, and designed to help you spend less time organizing
+          and more time enjoying your journey.
+        </p>
+      </div>
+      <div class="about-highlights" aria-label="Planner highlights">
+        <div class="about-highlight"><strong>100%</strong><span>Free planning tools</span></div>
+        <div class="about-highlight"><strong>5+</strong><span>Destination categories</span></div>
+        <div class="about-highlight"><strong>1</strong><span>Smart trip workspace</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SECTION 1: TOURIST DESTINATIONS
+       Cards showcasing curated popular destinations with attractions and tips.
+       =================================================================== -->
+  <section class="section-padding" id="destinations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Handpicked Wonders</span>
+        <h2 class="section-title">Popular Tourist Destinations</h2>
+        <p class="section-subtitle">
+          Select any destination below. All hotels, dining options, budget estimates, and itinerary generator will automatically sync with your choice!
+        </p>
+        <div class="disclaimer-badge">
+          <span>ℹ️</span> Sample estimated prices for student travel planning demonstration.
+        </div>
+      </div>
+
+      <!-- Destinations Grid rendered dynamically by JavaScript -->
+      <div class="destinations-grid" id="destinations-container">
+        <!-- Injected by renderDestinations() in JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SECTION 2: TRIP PLANNER & TIME-BASED ITINERARY GENERATOR
+       Allows users to pick dates, pace, attractions, and generate realistic daily schedule.
+       =================================================================== -->
+  <section class="section-padding planner-section" id="planner">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Time-Based Schedule</span>
+        <h2 class="section-title">Smart Itinerary Generator</h2>
+        <p class="section-subtitle">
+          Customize your travel dates and pace to generate a balanced day-by-day sightseeing schedule.
+        </p>
+      </div>
+
+      <div class="planner-layout">
+        <!-- Planner Sidebar: User Preference Inputs -->
+        <div class="planner-sidebar-card">
+          <h3 class="sidebar-card-title">
+            <span>⚙️</span> Trip Parameters
+          </h3>
+
+          <div class="form-group">
+            <label class="form-label" for="planner-dest-select">Active Destination:</label>
+            <select id="planner-dest-select" class="form-control">
+              <!-- Options populated dynamically -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="trip-start-date">Trip Start Date:</label>
+            <input type="date" id="trip-start-date" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="trip-duration-days">Number of Days (1-7):</label>
+            <input type="number" id="trip-duration-days" class="form-control" min="1" max="7" value="3">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="trip-start-time">Preferred Day Start Time:</label>
+            <select id="trip-start-time" class="form-control">
+              <option value="08:00">08:00 AM (Early Bird)</option>
+              <option value="09:00" selected>09:00 AM (Recommended)</option>
+              <option value="10:00">10:00 AM (Relaxed Morning)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="trip-pace-select">Sightseeing Pace:</label>
+            <select id="trip-pace-select" class="form-control">
+              <option value="relaxed">Relaxed (2 major sights/day)</option>
+              <option value="balanced" selected>Balanced (3 sights + meal spots/day)</option>
+              <option value="fast">Fast-Paced (Packed exploration)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Include Attractions in Itinerary:</label>
+            <div class="checkbox-pill-group" id="planner-attractions-checklist">
+              <!-- Populated dynamically based on selected destination -->
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px; margin-top: 18px;">
+            <button class="btn btn-primary" id="btn-generate-itinerary" style="flex: 1;">
+              <span>⚡ Generate Plan</span>
+            </button>
+            <button class="btn btn-outline" id="btn-reset-itinerary" title="Reset to defaults">
+              <span>↺ Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Planner Main Panel: Generated Schedule Output -->
+        <div class="itinerary-main-panel">
+          <div class="itinerary-top-bar">
+            <div class="itinerary-title-box">
+              <h3 id="itinerary-display-title">Daily Itinerary: Paris (3 Days)</h3>
+              <p id="itinerary-display-dates">Starting from your chosen date with tailored stops</p>
+            </div>
+            <div class="itinerary-actions">
+              <button class="btn btn-outline btn-sm" id="btn-print-itinerary" title="Print or save as PDF">
+                <span>🖨️ Print / Save PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Schedule Days Container -->
+          <div id="itinerary-days-container">
+            <!-- Populated dynamically by generateItinerary() -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SECTION 3: HOTELS & ACCOMMODATION
+       Categorized in Budget, Standard, and Premium with Maps integration.
+       =================================================================== -->
+  <section class="section-padding" id="hotels">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Where to Stay</span>
+        <h2 class="section-title">Hotels & Accommodation</h2>
+        <p class="section-subtitle">
+          Curated lodging options for <strong id="hotel-current-dest-text">Paris</strong> across budget, standard, and luxury tiers with interactive map views.
+        </p>
+      </div>
+
+      <div class="service-grid" id="hotels-container">
+        <!-- Rendered dynamically by renderHotels() -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SECTION 4: NEARBY RESTAURANTS & FOOD RECOMMENDATIONS
+       Shows local cuisine, must-try dishes, sample prices, and interactive map views.
+       =================================================================== -->
+  <section class="section-padding" style="background: white;" id="restaurants">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Culinary Delights</span>
+        <h2 class="section-title">Nearby Restaurants & Street Food</h2>
+        <p class="section-subtitle">
+          Discover top-rated dining spots and signature local delicacies in <strong id="restaurant-current-dest-text">Paris</strong>.
+        </p>
+      </div>
+
+      <div class="service-grid" id="restaurants-container">
+        <!-- Rendered dynamically by renderRestaurants() -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding map-section" id="map-view">
+    <div class="container">
+      <div class="map-section-header">
+        <div>
+          <span class="section-badge">Street & Satellite Maps</span>
+          <h2 class="section-title" id="map-view-title">Map view</h2>
+          <p class="map-description">Explore the selected destination and nearby places. Switch between street and satellite imagery.</p>
+        </div>
+        <div class="map-layer-controls" role="group" aria-label="Map style">
+          <button class="map-layer-button is-active" id="map-street-button" type="button" aria-pressed="true">Street</button>
+          <button class="map-layer-button" id="map-satellite-button" type="button" aria-pressed="false">Satellite</button>
+        </div>
+      </div>
+      <p class="map-status" id="map-status" role="status" aria-live="polite">Loading map location...</p>
+      <div class="map-frame" id="map-frame" role="region" aria-label="Interactive map"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SECTION 5: BUDGET PLANNER & EXPENSE ESTIMATOR
+       Calculates accommodation, food, attractions, transit, and buffer.
+       =================================================================== -->
+  <section class="section-padding budget-section" id="budget">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Cost Management</span>
+        <h2 class="section-title">Travel Budget Calculator</h2>
+        <p class="section-subtitle">
+          Set your maximum budget and calculate estimated expenses to make sure you travel stress-free.
+        </p>
+      </div>
+
+      <div class="budget-layout">
+        <!-- Budget Form Inputs -->
+        <div class="budget-card">
+          <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1.2rem;">
+            💵 Expense Breakdown Inputs
+          </h3>
+
+          <div class="budget-inputs-grid">
+            <div class="form-group">
+              <label class="form-label" for="budget-currency">Currency Symbol:</label>
+              <select id="budget-currency" class="form-control">
+                <option value="$" selected>USD ($)</option>
+                <option value="₹">INR (₹)</option>
+                <option value="€">EUR (€)</option>
+                <option value="£">GBP (£)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="total-budget-input">Total Travel Budget:</label>
+              <input type="number" id="total-budget-input" class="form-control" value="1200" min="50">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cost-transport">Transport (Flights & Local Transit):</label>
+              <input type="number" id="cost-transport" class="form-control budget-calc-input" value="350">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cost-hotels">Hotel & Lodging (Total):</label>
+              <input type="number" id="cost-hotels" class="form-control budget-calc-input" value="390">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cost-food">Food & Dining:</label>
+              <input type="number" id="cost-food" class="form-control budget-calc-input" value="220">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cost-attractions">Entry Tickets & Sightseeing:</label>
+              <input type="number" id="cost-attractions" class="form-control budget-calc-input" value="120">
+            </div>
+
+            <div class="form-group" style="grid-column: span 2;">
+              <label class="form-label" for="cost-shopping">Shopping, Souvenirs & Emergency Buffer:</label>
+              <input type="number" id="cost-shopping" class="form-control budget-calc-input" value="80">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 14px;">
+            <button class="btn btn-outline" id="btn-autofill-budget" style="flex: 1;" title="Auto-fill estimated costs based on current destination and duration">
+              <span>🪄 Auto-Calculate Estimates</span>
+            </button>
+            <button class="btn btn-outline" id="btn-reset-budget">
+              <span>↺ Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Budget Live Summary Display -->
+        <div class="budget-summary-card">
+          <div class="budget-status-box status-under" id="budget-status-box">
+            <div class="status-label" id="budget-status-label">Remaining Balance</div>
+            <div class="status-value" id="budget-remaining-amount">$40.00</div>
+          </div>
+
+          <div style="margin-bottom: 8px; display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700;">
+            <span>Budget Utilization:</span>
+            <span id="budget-percentage-text">96.7%</span>
+          </div>
+
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="budget-progress-bar" style="width: 96.7%;"></div>
+          </div>
+
+          <ul class="budget-breakdown-list">
+            <li class="budget-breakdown-item">
+              <span class="budget-item-name">🎯 Total Budget:</span>
+              <span class="budget-item-val" id="summary-total-budget">$1,200.00</span>
+            </li>
+            <li class="budget-breakdown-item">
+              <span class="budget-item-name">💳 Estimated Total Cost:</span>
+              <span class="budget-item-val" id="summary-total-cost">$1,160.00</span>
+            </li>
+            <li class="budget-breakdown-item">
+              <span class="budget-item-name">✈️ Transport:</span>
+              <span class="budget-item-val" id="summary-transport">$350.00</span>
+            </li>
+            <li class="budget-breakdown-item">
+              <span class="budget-item-name">🏨 Accommodation:</span>
+              <span class="budget-item-val" id="summary-hotels">$390.00</span>
+            </li>
+            <li class="budget-breakdown-item">
+              <span class="budget-item-name">🍽️ Food & Meals:</span>
+              <span class="budget-item-val" id="summary-food">$220.00</span>
+            </li>
+            <li class="budget-breakdown-item">
+              <span class="budget-item-name">🎟️ Activities & Attractions:</span>
+              <span class="budget-item-val" id="summary-attractions">$120.00</span>
+            </li>
+            <li class="budget-breakdown-item">
+              <span class="budget-item-name">🛍️ Shopping & Buffer:</span>
+              <span class="budget-item-val" id="summary-shopping">$80.00</span>
+            </li>
+          </ul>
+
+          <div id="budget-smart-tip" style="margin-top: 18px; font-size: 0.85rem; color: #475569; background: #f8fafc; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+            💡 <strong>Smart Tip:</strong> Your planned expenses are within your target budget. Consider reserving at least 10% for unexpected transit or currency exchange fees.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SECTION 6: SMART TRAVEL SUGGESTIONS & LOCAL TIPS
+       =================================================================== -->
+  <section class="section-padding" id="suggestions">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Insider Wisdom</span>
+        <h2 class="section-title">Smart Travel Suggestions</h2>
+        <p class="section-subtitle">
+          Essential travel insights tailored for your selected trip destination.
+        </p>
+      </div>
+
+      <div class="smart-tips-grid" id="smart-tips-container">
+        <!-- Rendered dynamically by renderSmartTips() -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       CONTACT US SECTION
+       =================================================================== -->
+  <section class="section-padding contact-section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <span class="section-badge">Contact Us</span>
+        <h2 class="section-title">How can we help?</h2>
+        <p class="section-subtitle">
+          Send us your destination questions, suggestions, or feedback.
+        </p>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <div class="contact-fields">
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your name" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </label>
+        </div>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="4" placeholder="Tell us how we can help..." required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p class="contact-status" id="contact-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       FOOTER
+       =================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span>✈️</span>
+            <span>Smart Travel Planner</span>
+          </div>
+          <p class="footer-desc">
+            A beginner-friendly, zero-API travel management web application designed to help travelers discover destinations, organize daily schedules, calculate budgets, and find restaurants and accommodations.
+          </p>
+          <div class="disclaimer-badge" style="margin-top: 14px; background: rgba(255,255,255,0.1); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2);">
+            Built with pure HTML, CSS, & Vanilla JavaScript
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#destinations">Tourist Places</a></li>
+            <li><a href="#planner">Itinerary Generator</a></li>
+            <li><a href="#hotels">Hotels & Stays</a></li>
+            <li><a href="#restaurants">Food & Dining</a></li>
+            <li><a href="#budget">Budget Calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Project Features</h4>
+          <ul class="footer-links">
+            <li><span>✅ No External API Keys Needed</span></li>
+            <li><span>✅ Interactive Street & Satellite Maps</span></li>
+            <li><span>✅ LocalStorage Auto-Save</span></li>
+            <li><span>✅ Printable Itinerary PDF</span></li>
+            <li><span>✅ Multi-Currency Support</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Smart Travel Planner | College Engineering Project | Designed for First-Year Web Development</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container for dynamic messages -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ===================================================================
+       BEGINNER-FRIENDLY JAVASCRIPT CODE
+       Structured logically with comprehensive comments:
+       1. Curated Sample Datasets (Destinations, Hotels, Restaurants)
+       2. Application State Management
+       3. DOM Element Selectors
+       4. Rendering Functions (Destinations, Hotels, Restaurants, Tips)
+       5. Itinerary Schedule Generator Algorithm
+       6. Budget Calculation Engine
+       7. Event Handlers & User Interaction
+       8. LocalStorage Persistence
+       =================================================================== -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
