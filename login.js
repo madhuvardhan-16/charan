@@ -55,7 +55,7 @@ form.addEventListener("submit", async event => {
     status.textContent = "Demo sign-in successful. Opening the planner...";
     status.classList.add("success");
     setTimeout(() => {
-      window.location.href = "/";
+      window.location.href = "./index.html";
     }, 500);
     return;
   }
@@ -83,7 +83,7 @@ form.addEventListener("submit", async event => {
       : "Login successful.";
     status.classList.add("success");
     setTimeout(() => {
-      window.location.href = "/";
+      window.location.href = "./index.html";
     }, 700);
   } catch (error) {
     status.textContent = error.message || "Could not complete authentication.";
