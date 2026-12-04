@@ -455,6 +455,9 @@
           <div id="budget-smart-tip" style="margin-top: 18px; font-size: 0.85rem; color: #475569; background: #f8fafc; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);">
             💡 <strong>Smart Tip:</strong> Your planned expenses are within your target budget. Consider reserving at least 10% for unexpected transit or currency exchange fees.
           </div>
+          <button class="btn btn-primary payment-checkout-button" id="btn-open-payment" type="button">
+            <span>💳 Proceed to Payment</span>
+          </button>
         </div>
       </div>
     </div>
@@ -562,6 +565,81 @@
 
   <!-- Toast Notification Container for dynamic messages -->
   <div id="toast-container" aria-live="polite"></div>
+
+  <div class="payment-modal" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="payment-title" hidden>
+    <button class="payment-backdrop" id="payment-backdrop" type="button" aria-label="Close payment"></button>
+    <div class="payment-card">
+      <button class="payment-close" id="payment-close" type="button" aria-label="Close payment">&times;</button>
+      <div class="payment-heading">
+        <span class="section-badge">Secure Checkout</span>
+        <h2 id="payment-title">Confirm your trip</h2>
+        <p>Review the estimate and complete the demo payment.</p>
+      </div>
+
+      <div class="payment-trip-summary">
+        <div>
+          <span>Destination</span>
+          <strong id="payment-destination">Paris</strong>
+        </div>
+        <div>
+          <span>Trip length</span>
+          <strong id="payment-duration">3 days</strong>
+        </div>
+        <div>
+          <span>Total due</span>
+          <strong id="payment-total">$1,160.00</strong>
+        </div>
+      </div>
+
+      <form class="payment-form" id="payment-form">
+        <fieldset class="payment-methods">
+          <legend>Payment method</legend>
+          <label class="payment-method active">
+            <input type="radio" name="payment-method" value="card" checked>
+            <span>💳 Card</span>
+          </label>
+          <label class="payment-method">
+            <input type="radio" name="payment-method" value="upi">
+            <span>🏦 UPI</span>
+          </label>
+        </fieldset>
+
+        <div id="card-payment-fields" class="payment-fields">
+          <label>
+            <span>Name on card</span>
+            <input id="payment-card-name" type="text" autocomplete="cc-name" placeholder="Full name" required>
+          </label>
+          <label>
+            <span>Card number</span>
+            <input id="payment-card-number" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="4242 4242 4242 4242" required>
+          </label>
+          <div class="payment-field-row">
+            <label>
+              <span>Expiry</span>
+              <input id="payment-card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" required>
+            </label>
+            <label>
+              <span>CVV</span>
+              <input id="payment-card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" required>
+            </label>
+          </div>
+        </div>
+
+        <div id="upi-payment-fields" class="payment-fields" hidden>
+          <label>
+            <span>UPI ID</span>
+            <input id="payment-upi-id" type="text" inputmode="email" placeholder="name@bank">
+          </label>
+        </div>
+
+        <button class="btn btn-primary payment-submit" id="payment-submit" type="submit">
+          Pay <span id="payment-button-total">$1,160.00</span>
+        </button>
+        <p class="payment-status" id="payment-status" role="status"></p>
+        <p class="payment-demo-note">Demo checkout only — no real payment is processed.</p>
+      </form>
+    </div>
+  </div>
 
   <!-- ===================================================================
        BEGINNER-FRIENDLY JAVASCRIPT CODE

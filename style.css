@@ -1225,6 +1225,195 @@
       color: #991b1b;
     }
 
+    .payment-checkout-button {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .payment-modal[hidden] {
+      display: none;
+    }
+
+    .payment-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .payment-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(7px);
+    }
+
+    .payment-card {
+      position: relative;
+      width: min(520px, 100%);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      padding: 30px;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.32);
+    }
+
+    .payment-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: white;
+      color: var(--text-muted);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .payment-heading {
+      margin: 4px 40px 20px 0;
+    }
+
+    .payment-heading h2 {
+      margin: 8px 0 5px;
+      font-size: 1.65rem;
+    }
+
+    .payment-heading p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .payment-trip-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .payment-trip-summary div {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .payment-trip-summary span {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .payment-trip-summary strong {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .payment-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 0 0 14px;
+      padding: 0;
+      border: 0;
+    }
+
+    .payment-methods legend {
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .payment-method {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .payment-method.active {
+      border-color: var(--primary);
+      background: #fff7f7;
+    }
+
+    .payment-method input {
+      accent-color: var(--primary);
+    }
+
+    .payment-fields,
+    .payment-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .payment-fields[hidden] {
+      display: none;
+    }
+
+    .payment-fields label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .payment-fields input {
+      width: 100%;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .payment-fields input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+    }
+
+    .payment-field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .payment-submit {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .payment-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .payment-status {
+      min-height: 18px;
+      color: var(--success);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    .payment-demo-note {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
     .status-label {
       font-size: 0.85rem;
       font-weight: 700;
@@ -1782,6 +1971,16 @@
       }
       .search-box-card {
         flex-direction: column;
+      }
+      .payment-card {
+        padding: 24px 18px;
+      }
+      .payment-trip-summary {
+        grid-template-columns: 1fr;
+      }
+      .payment-methods,
+      .payment-field-row {
+        grid-template-columns: 1fr;
       }
       .search-input-group,
       .search-filter-select,

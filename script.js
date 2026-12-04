@@ -1725,6 +1725,110 @@
         });
       }
 
+      const paymentModal = document.getElementById("payment-modal");
+      const paymentOpenButton = document.getElementById("btn-open-payment");
+      const paymentCloseButton = document.getElementById("payment-close");
+      const paymentBackdrop = document.getElementById("payment-backdrop");
+      const paymentForm = document.getElementById("payment-form");
+      const paymentStatus = document.getElementById("payment-status");
+      const cardFields = document.getElementById("card-payment-fields");
+      const upiFields = document.getElementById("upi-payment-fields");
+      const cardNumberInput = document.getElementById("payment-card-number");
+      const cardExpiryInput = document.getElementById("payment-card-expiry");
+      const cardCvvInput = document.getElementById("payment-card-cvv");
+
+      const closePayment = () => {
+        paymentModal.hidden = true;
+        document.body.style.overflow = "";
+      };
+
+      const openPayment = () => {
+        calculateBudget();
+        const destination = getCurrentDestination();
+        const total = (parseFloat(costTransportInput.value) || 0)
+          + (parseFloat(costHotelsInput.value) || 0)
+          + (parseFloat(costFoodInput.value) || 0)
+          + (parseFloat(costAttractionsInput.value) || 0)
+          + (parseFloat(costShoppingInput.value) || 0);
+
+        document.getElementById("payment-destination").textContent = `${destination.name}, ${destination.country}`;
+        document.getElementById("payment-duration").textContent = `${tripDurationInput.value || 3} days`;
+        document.getElementById("payment-total").textContent = formatMoney(total);
+        document.getElementById("payment-button-total").textContent = formatMoney(total);
+        paymentStatus.textContent = "";
+        paymentModal.hidden = false;
+        document.body.style.overflow = "hidden";
+      };
+
+      paymentOpenButton.addEventListener("click", openPayment);
+      paymentCloseButton.addEventListener("click", closePayment);
+      paymentBackdrop.addEventListener("click", closePayment);
+
+      document.querySelectorAll('input[name="payment-method"]').forEach(input => {
+        input.addEventListener("change", () => {
+          const isCard = input.value === "card" && input.checked;
+          cardFields.hidden = !isCard;
+          upiFields.hidden = isCard;
+          cardFields.querySelectorAll("input").forEach(field => field.required = isCard);
+          document.getElementById("payment-upi-id").required = !isCard;
+          document.querySelectorAll(".payment-method").forEach(method => {
+            method.classList.toggle("active", method.querySelector("input").checked);
+          });
+        });
+      });
+
+      cardNumberInput.addEventListener("input", () => {
+        cardNumberInput.value = cardNumberInput.value.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim();
+      });
+      cardExpiryInput.addEventListener("input", () => {
+        let value = cardExpiryInput.value.replace(/\D/g, "").slice(0, 4);
+        if (value.length >= 3) value = `${value.slice(0, 2)}/${value.slice(2)}`;
+        cardExpiryInput.value = value;
+      });
+      cardCvvInput.addEventListener("input", () => {
+        cardCvvInput.value = cardCvvInput.value.replace(/\D/g, "").slice(0, 4);
+      });
+
+      paymentForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const selectedMethod = paymentForm.querySelector('input[name="payment-method"]:checked').value;
+        if (selectedMethod === "card") {
+          const cardDigits = cardNumberInput.value.replace(/\D/g, "");
+          if (cardDigits.length !== 16) {
+            paymentStatus.style.color = "var(--danger)";
+            paymentStatus.textContent = "Enter a valid 16-digit card number.";
+            return;
+          }
+        } else if (!document.getElementById("payment-upi-id").value.includes("@")) {
+          paymentStatus.style.color = "var(--danger)";
+          paymentStatus.textContent = "Enter a valid UPI ID.";
+          return;
+        }
+
+        const submitButton = document.getElementById("payment-submit");
+        submitButton.disabled = true;
+        paymentStatus.style.color = "var(--success)";
+        paymentStatus.textContent = "Processing demo payment...";
+
+        window.setTimeout(() => {
+          submitButton.disabled = false;
+          paymentStatus.textContent = "Payment successful! Your trip is confirmed.";
+          showToast("Trip payment completed successfully", "✅");
+          paymentForm.reset();
+          cardFields.hidden = false;
+          upiFields.hidden = true;
+          cardFields.querySelectorAll("input").forEach(field => field.required = true);
+          document.getElementById("payment-upi-id").required = false;
+          document.querySelectorAll(".payment-method").forEach((method, index) => {
+            method.classList.toggle("active", index === 0);
+          });
+        }, 900);
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !paymentModal.hidden) closePayment();
+      });
+
       mapStreetButton.addEventListener("click", () => setMapLayer("street"));
       mapSatelliteButton.addEventListener("click", () => setMapLayer("satellite"));
 
